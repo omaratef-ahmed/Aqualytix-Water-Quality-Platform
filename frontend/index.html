@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Quality Monitoring Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+        <!-- Decorative geometric water wave shape at bottom of sidebar -->
+        <svg class="sidebar-wave" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0,48 C55,82 115,18 180,52 C210,68 228,62 240,48 L240,120 L0,120 Z"
+            fill="rgba(138, 207, 248, 0.12)"
+          />
+          <path
+            d="M0,74 C65,42 135,98 240,66 L240,120 L0,120 Z"
+            fill="rgba(244, 235, 108, 0.08)"
+          />
+        </svg>
+
+        <div class="sidebar-brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Aqualytix</span>
+            <span class="brand-sub">Water Quality Platform</span>
+          </div>
+          <button
+            id="close-sidebar-btn"
+            type="button"
+            class="icon-btn mobile-only"
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <div class="nav-section-label">Monitoring</div>
+
+          <a href="#home" class="nav-item active" data-route="home" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <a href="#historical-data" class="nav-item" data-route="historical-data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+            <span>Historical Data</span>
+          </a>
+
+          <a href="#visual-analysis" class="nav-item" data-route="visual-analysis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span>Visual Analysis</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div>Smart Water Monitoring</div>
+          <div id="sidebar-mode-note" class="sidebar-footer-muted">Live Monitoring Active</div>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="main-column">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="header-left">
+            <button
+              id="open-sidebar-btn"
+              type="button"
+              class="menu-btn mobile-only"
+              aria-label="Open navigation menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div>
+              <h1 id="page-title" class="page-title">Water Quality Monitoring</h1>
+              <p id="page-subtitle" class="page-subtitle">Real-time water quality overview</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <span id="battery-pill" class="connection-pill battery-pill" hidden>
+              <span id="battery-label">--</span>
+            </span>
+
+            <span id="connection-pill" class="connection-pill offline">
+              <span class="status-dot"></span>
+              <span id="connection-label">Checking...</span>
+            </span>
+
+            <div class="last-updated">
+              <span class="last-updated-prefix">Last updated:</span>
+              <span id="last-updated-value" class="tabular-nums">--</span>
+            </div>
+
+            <button id="refresh-btn" type="button" class="refresh-btn">
+              <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+          <!-- Home View -->
+          <div id="home-view" class="view-container">
+            <!-- Mode Banner (Demo / Offline) -->
+          <div id="mode-banner" class="mode-banner" hidden role="status"></div>
+
+          <!-- Section A: Water Quality Overview -->
+          <section aria-label="Water Quality Overview" class="section-block">
+            <div class="section-header-row">
+              <h2 class="section-kicker">Water Quality Overview</h2>
+              <span id="overview-mode-note" class="section-note"></span>
+            </div>
+            <div id="sensor-cards-grid" class="sensor-cards-grid"></div>
+          </section>
+
+          <!-- Section B: Overall Water Quality Status -->
+          <section
+            id="overall-status-card"
+            aria-label="Overall Water Quality Status"
+            class="overall-status-card"
+          ></section>
+
+          <!-- Section B2: Aqualytix AI Insights (Groq) -->
+          <section
+            id="ai-insights-panel"
+            aria-label="AI Water Quality Insights"
+            class="card ai-insights-card"
+            hidden
+          ></section>
+
+          <!-- Section C: Hybrid Real-Time Monitoring Charts -->
+          <section aria-label="Hybrid Real-Time Monitoring Charts" class="section-block">
+            <div class="card main-chart-card">
+              <div class="chart-toolbar">
+                <div>
+                  <div class="chart-title-row">
+                    <h2 class="card-title">Hybrid Real-Time Monitoring Chart</h2>
+                    <span id="chart-demo-tag" class="tag tag-lime" hidden>Demo Data</span>
+                    <span id="chart-axis-badge" class="tag tag-sky" hidden></span>
+                  </div>
+                  <p class="card-subtitle">
+                    Select one or more parameters to compare hourly readings. Dashed line indicates AI-predicted Dissolved Oxygen.
+                  </p>
+                </div>
+
+                <div class="chart-controls">
+                  <div id="param-pills" class="param-pills" role="group" aria-label="Parameter selector"></div>
+                  <div id="time-range-group" class="time-range-group" role="group" aria-label="Time range selector">
+                    <button type="button" class="range-btn" data-range="6H">6H</button>
+                    <button type="button" class="range-btn" data-range="12H">12H</button>
+                    <button type="button" class="range-btn active" data-range="24H">24H</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="main-chart-container" class="main-chart-container"></div>
+              <div id="main-chart-legend" class="chart-legend"></div>
+            </div>
+
+            <!-- 5 Mini Trend Charts -->
+            <div id="mini-charts-grid" class="mini-charts-grid"></div>
+          </section>
+
+          <!-- Sections D, E, F: Alerts, Hardware Health, Calibration Status -->
+          <div class="bottom-panels-grid">
+            <section id="alerts-panel" aria-label="Alerts and Notifications" class="card panel-card"></section>
+            <section id="health-panel" aria-label="Hardware and Sensor Health" class="card panel-card"></section>
+            <section id="calibration-panel" aria-label="Sensor Calibration Status" class="card panel-card"></section>
+          </div>
+          </div>
+
+          <!-- Historical Data & Forecasting View -->
+          <div id="historical-data-view" class="view-container" hidden></div>
+
+          <!-- Visual & Image Analysis View -->
+          <div id="visual-analysis-view" class="view-container" hidden></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Floating Chart Tooltip -->
+    <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/evaluator.js" defer></script>
+    <script src="js/demoData.js" defer></script>
+    <script src="js/apiService.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="js/historicalData.js" defer></script>
+    <script src="js/historicalPage.js" defer></script>
+    <script src="js/visualAnalysisData.js" defer></script>
+    <script src="js/visualAnalysis.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

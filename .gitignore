@@ -1,0 +1,27 @@
+# Secrets & environment files
+.env
+*.env
+!.env.example
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime SQLite database & captured camera images
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/images/*.jpg
+backend/images/annotated/*.jpg
+
+# Frontend / editor / OS junk
+.vite/
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

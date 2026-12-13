@@ -1,0 +1,16 @@
+{
+  "default_site_id": "USGS-14207050",
+  "default_site_name": "TUALATIN RIVER AT STAFFORD RD NR LAKE OSWEGO, OR",
+  "site_mean_DO": 7.511531,
+  "feature_cols": [
+    "pH",
+    "temperature",
+    "DO_sat",
+    "month",
+    "doy_sin",
+    "doy_cos",
+    "hour_sin",
+    "hour_cos",
+    "site_mean_DO"
+  ]
+}

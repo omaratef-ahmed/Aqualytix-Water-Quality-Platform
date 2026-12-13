@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c86c9" />
+      <stop offset="100%" stop-color="#003252" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg3)" />
+  <path d="M0,295 Q160,280 320,300 T640,288 L640,360 L0,360 Z" fill="#002036" />
+  <!-- Clean water scene: only natural bubbles/particles -->
+  <circle cx="160" cy="110" r="3" fill="#8ACFF8" opacity="0.45" />
+  <circle cx="290" cy="80" r="2.2" fill="#8ACFF8" opacity="0.4" />
+  <circle cx="430" cy="140" r="2.8" fill="#8ACFF8" opacity="0.38" />
+  <circle cx="510" cy="95" r="2" fill="#8ACFF8" opacity="0.4" />
+</svg>

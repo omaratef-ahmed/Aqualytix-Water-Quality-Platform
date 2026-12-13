@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="waterBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a7ab8" />
+      <stop offset="55%" stop-color="#005587" />
+      <stop offset="100%" stop-color="#002b47" />
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#8ACFF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#8ACFF8" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#waterBg)" />
+  <polygon points="90,0 190,0 280,360 130,360" fill="url(#ray)" />
+  <polygon points="320,0 440,0 520,360 360,360" fill="url(#ray)" />
+  <!-- Seabed -->
+  <path d="M0,295 Q140,275 300,298 T640,285 L640,360 L0,360 Z" fill="#001f35" />
+  <path d="M0,315 Q200,295 410,318 T640,305 L640,360 L0,360 Z" fill="#001728" />
+  <!-- Floating particles -->
+  <circle cx="115" cy="92" r="2.2" fill="#8ACFF8" opacity="0.45" />
+  <circle cx="245" cy="145" r="1.6" fill="#8ACFF8" opacity="0.35" />
+  <circle cx="490" cy="78" r="2.5" fill="#8ACFF8" opacity="0.4" />
+  <circle cx="540" cy="180" r="1.8" fill="#8ACFF8" opacity="0.3" />
+  <circle cx="180" cy="215" r="2" fill="#8ACFF8" opacity="0.35" />
+  <!-- Underwater Bottle Silhouette -->
+  <g transform="translate(155, 165) rotate(-18)">
+    <rect x="0" y="14" width="44" height="86" rx="10" fill="#8ACFF8" fill-opacity="0.42" stroke="#d6f0ff" stroke-width="1.5" />
+    <rect x="13" y="0" width="18" height="16" rx="3" fill="#8ACFF8" fill-opacity="0.6" />
+    <rect x="4" y="38" width="36" height="22" fill="#006199" fill-opacity="0.55" />
+  </g>
+  <!-- Underwater Plastic Bag / Film -->
+  <path d="M350,120 C375,105 415,115 430,145 C445,175 425,205 395,198 C365,192 335,160 350,120 Z" fill="#d8effc" fill-opacity="0.28" stroke="#8ACFF8" stroke-width="1.4" />
+  <!-- Other Debris (metal/pipe fragment) -->
+  <g transform="translate(465, 250) rotate(12)">
+    <rect x="0" y="0" width="84" height="22" rx="4" fill="#2c4f66" stroke="#5a839e" stroke-width="1.5" />
+  </g>
+  <!-- ROV HUD Crosshair -->
+  <g stroke="#8ACFF8" stroke-opacity="0.45" stroke-width="1" fill="none">
+    <circle cx="320" cy="180" r="34" />
+    <line x1="275" y1="180" x2="298" y2="180" />
+    <line x1="342" y1="180" x2="365" y2="180" />
+    <line x1="320" y1="135" x2="320" y2="158" />
+    <line x1="320" y1="202" x2="320" y2="225" />
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#055f91" />
+      <stop offset="100%" stop-color="#001d30" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg4)" />
+  <path d="M0,290 Q200,272 400,298 T640,285 L640,360 L0,360 Z" fill="#001524" />
+  <!-- Other Debris: submerged crate/netting -->
+  <g transform="translate(245, 195)">
+    <rect x="0" y="0" width="120" height="68" rx="6" fill="#234860" fill-opacity="0.7" stroke="#8ACFF8" stroke-width="1.5" />
+    <line x1="0" y1="22" x2="120" y2="22" stroke="#8ACFF8" stroke-opacity="0.45" />
+    <line x1="0" y1="45" x2="120" y2="45" stroke="#8ACFF8" stroke-opacity="0.45" />
+    <line x1="40" y1="0" x2="40" y2="68" stroke="#8ACFF8" stroke-opacity="0.45" />
+    <line x1="80" y1="0" x2="80" y2="68" stroke="#8ACFF8" stroke-opacity="0.45" />
+  </g>
+</svg>

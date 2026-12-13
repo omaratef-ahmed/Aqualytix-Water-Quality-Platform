@@ -1,0 +1,67 @@
+{
+  "0": {
+    "id": 0,
+    "name": "plastic or glass beverage bottle",
+    "description": "Plastic or glass beverage bottles (such as water, soda, or drink bottles) submerged underwater or resting on the seabed."
+  },
+  "1": {
+    "id": 1,
+    "name": "rope line or steel cable",
+    "description": "Discarded marine ropes, mooring lines, cords, or steel cables found underwater or on the seafloor."
+  },
+  "2": {
+    "id": 2,
+    "name": "flexible plastic bag sheet or tarp",
+    "description": "Flexible plastic bags, plastic sheets, wrappers, or tarpaulins drifting underwater or settled on the seabed."
+  },
+  "3": {
+    "id": 3,
+    "name": "plastic or ceramic cup",
+    "description": "Disposable plastic cups, mugs, or ceramic cups discarded in the marine environment."
+  },
+  "4": {
+    "id": 4,
+    "name": "rubber car tire",
+    "description": "Submerged or partially buried rubber vehicle tires resting on the seafloor."
+  },
+  "5": {
+    "id": 5,
+    "name": "construction brick or clay masonry",
+    "description": "Construction bricks, clay masonry blocks, or building rubble deposited underwater."
+  },
+  "6": {
+    "id": 6,
+    "name": "metal beverage can",
+    "description": "Aluminum or steel beverage cans (soda or drink cans) found on the seabed."
+  },
+  "7": {
+    "id": 7,
+    "name": "plastic fishing net",
+    "description": "Abandoned, lost, or discarded plastic fishing nets (ghost nets) and mesh fragments underwater."
+  },
+  "8": {
+    "id": 8,
+    "name": "cement pipe or concrete tube",
+    "description": "Heavy cement pipes, concrete tubes, or culvert segments lying on the seafloor."
+  },
+  "9": {
+    "id": 9,
+    "name": "plastic pipe or conduit",
+    "description": "PVC pipes, plastic conduits, or synthetic tubing discarded in marine environments."
+  },
+  "10": {
+    "id": 10,
+    "name": "medium metal container or drum",
+    "description": "Medium-sized metal containers, barrels, buckets, or industrial drums submerged underwater."
+  },
+  "11": {
+    "id": 11,
+    "name": "metal wreckage or machinery fragment",
+    "description": "Corroded metal wreckage, scrap metal pieces, or broken machinery fragments on the seabed."
+  },
+  "12": {
+    "id": 12,
+    "name": "rubber work boot or footwear",
+    "description": "Discarded rubber work boots, shoes, or footwear found on the seafloor."
+  }
+}
