@@ -16,6 +16,7 @@ End-to-end IoT & AI water quality monitoring platform combining physical water s
 
 ```text
 Aqualytix-Water-Quality-Platform/
+├── docker-compose.yml                          # Runs Backend (:8000) + Frontend (:5500) via Docker
 ├── hardware/
 │   ├── PROTOTYPE_PLAN.md                       # Wiring, 3S 12.6V power system, calibration & state machine
 │   ├── WaterQuality_Arduino/
@@ -23,6 +24,7 @@ Aqualytix-Water-Quality-Platform/
 │   └── WaterQuality_ESP32CAM/
 │       └── WaterQuality_ESP32CAM.ino           # AI-Thinker ESP32-CAM VGA stream + SVGA flash capture
 ├── backend/
+│   ├── Dockerfile                              # Python 3.13 + CPU PyTorch + FastAPI + ML/CV models
 │   ├── app.py                                  # Unified FastAPI REST server (port 8000)
 │   ├── database.py                             # SQLite persistence layer
 │   ├── groq_insights.py                        # Groq AI insights generator
@@ -31,6 +33,8 @@ Aqualytix-Water-Quality-Platform/
 │   ├── services/                               # DO, Vision (YOLO), Forecasting, and Insights services
 │   └── models/                                 # Trained ML/CV model artifacts (DO, YOLO, WQF)
 └── frontend/
+    ├── Dockerfile                              # Lightweight Nginx static server
+    ├── nginx.conf
     ├── index.html                              # Aqualytix Web Dashboard
     ├── css/styles.css
     ├── js/                                     # API client, charts, Home, Historical/Forecast, Visual pages
@@ -41,7 +45,20 @@ Aqualytix-Water-Quality-Platform/
 
 ## Quick Start
 
-### 1. Backend Setup (FastAPI on Port `8000`)
+### Option A — Run with Docker Compose (Recommended)
+```powershell
+copy backend\.env.example backend\.env
+# Edit backend\.env and add your real GROQ_API_KEY
+docker compose up --build
+```
+- **Dashboard (Frontend):** `http://127.0.0.1:5500`
+- **Backend API & Docs:** `http://127.0.0.1:8000/docs`
+- SQLite data (`backend/data/`) and captured images (`backend/images/`) are mounted as host volumes so data persists across container restarts.
+- Stop containers with: `docker compose down`
+
+### Option B — Run Locally with Python
+
+#### 1. Backend Setup (FastAPI on Port `8000`)
 ```powershell
 cd backend
 pip install -r requirements.txt
@@ -52,14 +69,14 @@ python app.py
 - API Base URL: `http://127.0.0.1:8000`
 - Interactive API Docs: `http://127.0.0.1:8000/docs`
 
-### 2. Frontend Setup
+#### 2. Frontend Setup
 ```powershell
 cd frontend
 python -m http.server 5500
 ```
 Open **`http://127.0.0.1:5500`** in your browser.
 
-### 3. Hardware Setup (Arduino UNO R4 WiFi + ESP32-CAM)
+#### 3. Hardware Setup (Arduino UNO R4 WiFi + ESP32-CAM)
 1. Flash `hardware/WaterQuality_ESP32CAM/WaterQuality_ESP32CAM.ino` to the AI-Thinker ESP32-CAM.
 2. Open `hardware/WaterQuality_Arduino/WaterQuality_Arduino.ino` and set:
    - `WIFI_SSID` / `WIFI_PASS` (2.4 GHz Wi-Fi)
