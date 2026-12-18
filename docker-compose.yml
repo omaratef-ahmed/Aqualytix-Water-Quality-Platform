@@ -13,8 +13,8 @@ services:
       - TZ=Africa/Cairo
       - PYTHONUNBUFFERED=1
     volumes:
-      - ./backend/data:/app/data
-      - ./backend/images:/app/images
+      - aqualytix_data:/app/data
+      - aqualytix_images:/app/images
     restart: unless-stopped
 
   frontend:
@@ -28,3 +28,7 @@ services:
       backend:
         condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  aqualytix_data:
+  aqualytix_images:

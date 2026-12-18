@@ -53,7 +53,7 @@ docker compose up --build
 ```
 - **Dashboard (Frontend):** `http://127.0.0.1:5500`
 - **Backend API & Docs:** `http://127.0.0.1:8000/docs`
-- SQLite data (`backend/data/`) and captured images (`backend/images/`) are mounted as host volumes so data persists across container restarts.
+- SQLite data (`/app/data`) and captured images (`/app/images`) persist in Docker named volumes (`aqualytix_data`, `aqualytix_images`) across container restarts.
 - Stop containers with: `docker compose down`
 
 ### Option B — Run Locally with Python

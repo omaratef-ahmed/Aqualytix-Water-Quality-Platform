@@ -9,6 +9,7 @@ WORKDIR /app
 
 # System runtime dependencies for OpenCV headless, XGBoost/Torch OpenMP, timezone, and healthcheck
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
     libglib2.0-0 \
     libgomp1 \
     libxcb1 \
